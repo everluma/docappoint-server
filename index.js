@@ -27,7 +27,7 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-// 🛡️ মিডলওয়্যার: JWT ভেরিফাই করার জন্য (Private Routes এর জন্য)
+//  middleware
 const verifyToken = (req, res, next) => {
   const token = req.cookies?.token;
   
