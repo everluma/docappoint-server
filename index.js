@@ -13,7 +13,7 @@ const client = require("./utils/db");
 const app = express();
 const port = process.env.PORT || 5000;
 
-// CORS কনফিগারেশন (ক্রিডেনশিয়াল সহ)
+// cors configaretion with crendials
 app.use(
   cors({
     origin: [
