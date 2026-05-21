@@ -68,9 +68,9 @@ async function run() {
 
       res
         .cookie("token", token, {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === "production",
-          sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+        httpOnly: true,
+        secure: true,
+        sameSite: "none",
         })
         .send({ success: true });
     });
@@ -79,9 +79,9 @@ async function run() {
     app.post("/logout", async (req, res) => {
       res
         .clearCookie("token", {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === "production",
-          sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+        httpOnly: true,
+        secure: true,
+        sameSite: "none",
         })
         .send({ success: true });
     });
@@ -91,7 +91,7 @@ async function run() {
     // get dr data
     app.get("/doctors", async (req, res) => {
       const search = req.query.search || "";
-      const sort = req.query.sort; // 'fee_asc' বা 'fee_desc'
+      const sort = req.query.sort; 
 
       // search
       
