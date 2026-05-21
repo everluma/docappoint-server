@@ -132,18 +132,18 @@ async function run() {
 
 
     // booking appointment create
-    
+
     app.post("/bookings", async (req, res) => {
       const booking = req.body;
       const result = await bookingsCollection.insertOne(booking);
       res.send(result);
     });
 
-    // 📋 BOOKINGS: নির্দিষ্ট লগইন থাকা ইউজারের সব বুকিং দেখা (Private Route + JWT Verified)
+    
     app.get("/bookings", verifyToken, async (req, res) => {
       const email = req.query.email;
       
-      // টোকেনের ইমেইল আর রিকোয়েস্টের ইমেইল মিলছে কিনা নিরাপত্তা যাচাই
+      
       if (req.user.email !== email) {
         return res.status(403).send({ message: "Forbidden access" });
       }
@@ -153,7 +153,7 @@ async function run() {
       res.send(result);
     });
 
-    // 🔄 BOOKINGS: বুকিং আপডেট করা (Update - Private Route)
+    
     app.put("/bookings/:id", verifyToken, async (req, res) => {
       const { ObjectId } = require("mongodb");
       const id = req.params.id;
@@ -162,8 +162,7 @@ async function run() {
       const filter = { _id: new ObjectId(id) };
       const options = { upsert: true };
       
-      // রিকোয়ারমেন্ট অনুযায়ী ডাক্তার রিলেটেড ইনফো এবং নিজের ইমেইল আপডেট করা যাবে না (Read-only)
-      // শুধুমাত্র পেশেন্টের ফোন, নাম, ডেট ও টাইম আপডেট হবে
+      
       const updateDoc = {
         $set: {
           patientName: updatedBooking.patientName,
@@ -178,7 +177,7 @@ async function run() {
       res.send(result);
     });
 
-    // ❌ BOOKINGS: বুকিং ডিলিট করা (Delete - Private Route)
+    
     app.delete("/bookings/:id", verifyToken, async (req, res) => {
       const { ObjectId } = require("mongodb");
       const id = req.params.id;
@@ -195,7 +194,7 @@ async function run() {
 
 run().catch(console.dir);
 
-// টেস্ট রুট
+// test root
 app.get("/", (req, res) => {
   res.send("DocAppoint Server is Running Perfectly!");
 });
