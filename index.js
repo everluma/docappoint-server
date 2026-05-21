@@ -28,6 +28,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 //  middleware
+
 const verifyToken = (req, res, next) => {
   const token = req.cookies?.token;
   
@@ -46,16 +47,18 @@ const verifyToken = (req, res, next) => {
 
 async function run() {
   try {
-    // MongoDB কানেক্ট
+    // MongoDB connected
+
     await client.connect();
     await client.db("admin").command({ ping: 1 });
     console.log("MongoDB Connected Successfully!");
 
-    // 🗃️ COLLECTIONS
+    //collection
+
     const doctorsCollection = client.db("docappointDB").collection("doctors");
     const bookingsCollection = client.db("docappointDB").collection("bookings");
 
-    // 🔑 AUTHENTICATION: JWT টোকেন তৈরি ও কুকিতে সেট করা (Login এর সময়)
+    // jwt tolen create in login
     app.post("/jwt", async (req, res) => {
       const user = req.body;
       const token = jwt.sign(user, process.env.ACCESS_TOKEN_SECRET, {
