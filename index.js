@@ -59,6 +59,7 @@ async function run() {
     const bookingsCollection = client.db("docappointDB").collection("bookings");
 
     // jwt tolen create in login
+
     app.post("/jwt", async (req, res) => {
       const user = req.body;
       const token = jwt.sign(user, process.env.ACCESS_TOKEN_SECRET, {
@@ -74,7 +75,7 @@ async function run() {
         .send({ success: true });
     });
 
-    // 🚪 AUTHENTICATION: লগআউটের সময় টোকেন রিমুভ করা
+    // remove token at logout
     app.post("/logout", async (req, res) => {
       res
         .clearCookie("token", {
@@ -86,18 +87,20 @@ async function run() {
     });
 
 
-    // 🩺 DOCTORS: সব ডাক্তারদের ডাটা গেট করা (With Search & Sorting Challenge)
-    // URL Example: /doctors?search=Ayesha&sort=fee_asc
+    
+    // get dr data
     app.get("/doctors", async (req, res) => {
       const search = req.query.search || "";
       const sort = req.query.sort; // 'fee_asc' বা 'fee_desc'
 
-      // সার্চ কুয়েরি (ডাক্তারের নাম দিয়ে সার্চ)
+      // search
+      
       let query = {
         name: { $regex: search, $options: "i" }
       };
 
-      // সর্টিং অপশন
+      // sort
+
       let sortOptions = {};
       if (sort === "fee_asc") {
         sortOptions = { fee: 1 };
@@ -109,25 +112,27 @@ async function run() {
       res.send(result);
     });
 
-    // ⭐ TOP DOCTORS: হোম পেজের জন্য ৩ জন হাই-রেটেড ডাক্তার
+    
     app.get("/top-doctors", async (req, res) => {
-      // এখানে .limit(3) ব্যবহার করা হয়েছে রিকোয়ারমেন্ট অনুযায়ী
+     
       const result = await doctorsCollection.find().limit(3).toArray();
       res.send(result);
     });
 
-    // 🔍 DOCTOR DETAILS: নির্দিষ্ট একজন ডাক্তারের ডিটেইলস দেখা
+    
     app.get("/doctors/:id", async (req, res) => {
       const id = req.params.id;
-      // যদি আপনার MongoDB আইডি string হয় তবে সরাসরি { id: id } অথবা ObjectId ব্যবহার করতে পারেন
-      // ডেমো ডাটাতে যেহেতু "id": "d1" আছে, তাই সরাসরি id দিয়ে খোঁজা হচ্ছে:
+      
+
+
       const query = { id: id }; 
       const result = await doctorsCollection.findOne(query);
       res.send(result);
     });
 
 
-    // 📅 BOOKINGS: নতুন অ্যাপয়েন্টমেন্ট বুক করা (Create)
+    // booking appointment create
+    
     app.post("/bookings", async (req, res) => {
       const booking = req.body;
       const result = await bookingsCollection.insertOne(booking);
