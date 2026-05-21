@@ -16,7 +16,9 @@ const port = process.env.PORT || 5000;
 // CORS কনফিগারেশন (ক্রিডেনশিয়াল সহ)
 app.use(
   cors({
-    origin: ["http://localhost:3000", "https://vercel.app"], // আপনার লাইভ সাইটের লিংক এখানে দিবেন পরে
+    origin: [
+      "http://localhost:5173"
+    ],
     credentials: true,
   })
 );
