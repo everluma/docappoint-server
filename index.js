@@ -1,4 +1,4 @@
-// ১. সবার আগে DNS সেট করুন (কানেকশন এরর দূর করার জন্য)
+// fix dns set connection error
 const dns = require('node:dns');
 dns.setServers(['8.8.8.8', '8.8.4.4']); 
 
